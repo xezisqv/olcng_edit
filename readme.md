@@ -1,30 +1,100 @@
-<div align="center">
+# Xez_exp Application 🚀
 
-<img src="https://raw.githubusercontent.com/openlibrecommunity/material/refs/heads/master/OLcNG.png" width="150">
+Расширенный клиент OpenVPN на базе olcng с поддержкой современных подписок.
 
+## Особенности ✨
 
+- ✅ **Мониторинг статуса подключений** - Индикаторы в реальном времени
+- 🔄 **Автоматическое обновление конфигураций** - Поддерживает автообновление каждые N часов  
+- 🎯 **Поддержка подписок rjsxrd и igareck** - Готовые интеграции
+- 💻 **Графический интерфейс (Tkinter)** - Удобный GUI для управления
+- ⚡ **Многосерверная поддержка** - Одновременное подключение к нескольким серверам
+- 📊 **История логов подключения** - Полный контроль над событиями
 
-![License](https://img.shields.io/badge/license-GPL--3.0-0D1117?style=flat-square&logo=open-source-initiative&logoColor=green&labelColor=0D1117)
-![Kotlin](https://img.shields.io/badge/-Kotlin-0D1117?style=flat-square&logo=Kotlin&logoColor=b21fea)
+## Поддерживаемые источники подписок 🔗
 
-</div>
+### rjsxrd
+- [GitHub репозиторий](https://github.com/whoahaow/rjsxrd)
+- Основные конфиги: default/6.txt, default/all-secure.txt
+- Bypass конфига: ypass/bypass-all.txt
+- По протоколам: split-by-protocols/vless-secure.txt, 	rojan.txt
 
+### igareck (VPN Configs for Russia)  
+- [GitHub репозиторий](https://github.com/igareck/vpn-configs-for-russia)
+- Clash: Export/Clash/RU_DIRECT/ для РФ, Export/Clash/GLOBAL/ для зарубежья
 
-## About
-olcng - is a free VPN, fork of v2rayNG by Olc
- 
-<div align="center">
+## Установка 📦
 
----
+### Требования
+`bash
+pip install aiohttp requests
+`
 
-### Contact
+### Запуск
+`bash
+python main.py
+# или на Windows
+run.bat
+`
 
-Telegram: [zarazaex](https://t.me/zarazaexe)
-<br>
-Email: [zarazaex@tuta.io](mailto:zarazaex@tuta.io)
-<br>
-Site: [[DEL]](https://[DEL])
-<br>
-For: [olcNG](https://github.com/zarazaex69/olcng)
+## Структура проекта 📁
 
-</div>
+`
+olcng-enhanced/
+├── main.py              # Главный файл запуска
+├── README.md            # Документация
+├── requirements.txt     # Зависимости
+├── run.bat              # Скрипт запуска для Windows
+│
+├── vpn_client/          # Основной клиент OpenVPN
+│   ├── client.py        # Класс OpenVpnEnhancedClient
+│   └── __init__.py
+│
+├── config_manager/      # Управление подписками
+│   ├── __init__.py      # SubscriptionManager
+│   └── updater.py       # Автоматическое обновление конфигов
+│
+├── gui/                 # Графический интерфейс
+│   └── __init__.py      # Tkinter приложение
+│
+├── utils/               # Утилиты для работы с конфигами
+│   └── __init__.py
+│
+└── subscriptions/       # Хранение загруженных конфигов
+`
+
+## Использование 📖
+
+### Добавление подписки rjsxrd
+1. В GUI нажмите "Добавить rjsxrd"
+2. Выберите тип: default, secure, или ypass
+3. Нажмите "Подключиться"
+
+### Добавление подписки igareck
+1. В GUI нажмите "Добавить igareck"
+2. Выберите режим: RU_DIRECT (для РФ) или GLOBAL (для зарубежья)
+3. Нажмите "Подключиться"
+
+## Авто-обновление ⚙️
+
+Модуль config_manager/updater.py поддерживает:
+- Интервал обновления (по умолчанию: 1 час)
+- Проверка статуса подписок
+- Автосохранение последнего времени обновления
+
+## Логи 🔍
+
+Все события логируются в GUI:
+- [+] - Успешные события (подключение, обновление)
+- [-] - Ошибки и отключения
+- [LOG] - Строчные логи OpenVPN
+
+## Возможности модулей 🎯
+
+### vpn_client/client.py
+- Мониторинг статуса подключений в реальном времени
+- Обработка событий (подключение/отключение/ошибки)
+- Поддержка нескольких конфигураций одновременно
+- Извлечение информации о серверах и протоколах
+
+### config_manager/updater.py  
